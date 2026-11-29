@@ -215,6 +215,32 @@ const FOLDERS = [
   { folder: 'historia', width: 800, height: 1000 },
 ]
 
+/**
+ * Enquadramento manual, para quando o recorte automático corta alguém.
+ * Chave: '<pasta>/<nome>' (o nome já sem extensão, como sai no site).
+ * x e y vão de 0 a 1: o ponto da foto original que fica no centro do recorte
+ * (0 = borda esquerda/topo, 0.5 = meio, 1 = borda direita/base). Sem entrada: automático.
+ */
+const FOCUS = {
+  // Foto quadrada: o automático puxava para a janela e cortava a noiva (29/11)
+  'historia/seconhecendo': { x: 0.47 },
+}
+
+/** Recorta no formato pedido mantendo o ponto de foco no centro (sem passar das bordas) */
+async function cropAt(image, width, height, { x = 0.5, y = 0.5 }) {
+  const { info } = await image.clone().toBuffer({ resolveWithObject: true })
+  const scale = Math.max(width / info.width, height / info.height)
+  const scaledW = Math.round(info.width * scale)
+  const scaledH = Math.round(info.height * scale)
+  const clamp = (v, max) => Math.min(Math.max(Math.round(v), 0), max)
+  return image.resize({ width: scaledW, height: scaledH }).extract({
+    left: clamp(x * scaledW - width / 2, scaledW - width),
+    top: clamp(y * scaledH - height / 2, scaledH - height),
+    width,
+    height,
+  })
+}
+
 function slug(file) {
   return path
     .parse(file)
@@ -245,12 +271,15 @@ for (const { folder, width, height } of FOLDERS) {
     await mkdir(outputDir, { recursive: true })
     console.log(`✓ ${folder} (${photos.length})`)
     for (const file of photos) {
-      const target = path.join(outputDir, `${slug(file)}.webp`)
-      const info = await sharp(await readPhoto(path.join(sourceDir, file)))
-        .rotate() // respeita a orientação da foto do celular
-        .resize({ width, height, fit: 'cover', position: sharp.strategy.attention })
-        .webp({ quality: 80, effort: 6 })
-        .toFile(target)
+      const name = slug(file)
+      const target = path.join(outputDir, `${name}.webp`)
+      // rotate(): respeita a orientação da foto do celular
+      const image = sharp(await readPhoto(path.join(sourceDir, file))).rotate()
+      const focus = FOCUS[`${folder}/${name}`]
+      const cropped = focus
+        ? await cropAt(image, width, height, focus)
+        : image.resize({ width, height, fit: 'cover', position: sharp.strategy.attention })
+      const info = await cropped.webp({ quality: 80, effort: 6 }).toFile(target)
       console.log(
         `   → ${target} (${info.width}×${info.height}, ${Math.round(info.size / 1024)} KB)`,
       )

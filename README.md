@@ -241,15 +241,17 @@ Fotos e arquivos visuais chegam por uma pasta no Google Drive compartilhada pelo
 - [x] Data do casamento: 23/02/2027
 - [x] Nomes: Danilo & Tereza (23/11)
 - [x] Local da cerimônia: Igreja de São Pedro Apóstolo, com link do Google Maps (23/11). Endereço por escrito a confirmar
-- [ ] Horários da cerimônia e da recepção; local da recepção
-- [ ] Informações específicas do dia (traje, estacionamento, observações)
+- [x] Horário da cerimônia: 9h30 (29/11)
+- [ ] Horário e local da recepção
+- [x] Traje: esporte fino (29/11)
+- [ ] Outras informações do dia (estacionamento, observações)
 - [x] Data limite para confirmação de presença: sem limite (decisão dos noivos, 24/11)
 - [x] E-mail dos avisos: a própria conta Gmail do projeto, entregue aos noivos (24/11)
 - [x] Lista de cotas: 15 presentes com título, legenda e valor (25/11), em ordem misturada a pedido da noiva
 - [ ] Fotos dos presentes; e o que serão de fato as cotas de R$ 1.000, R$ 1.200 e R$ 2.000 (título e legenda já definidos)
 - [ ] Pix dos noivos: chave, nome de quem recebe e cidade (`src/content/payment.ts`)
 - [ ] Pagamento com cartão: link InfinitePay de cada cota (`cardUrl` em `src/content/gifts.ts`)
-- [ ] Manual dos convidados: as recomendações (`src/content/guestManual.ts`)
+- [x] Manual dos convidados: 8 recomendações (29/11, `src/content/guestManual.ts`)
 - [x] Telefones do WhatsApp: Danilo e Tereza (23/11)
 - [x] Música: Turning Page (Instrumental), de Sleeping At Last (26/11)
 - [x] Arquivo da música (`public/audio/musica.aac`, 26/11)
@@ -279,7 +281,7 @@ Fotos e arquivos visuais chegam por uma pasta no Google Drive compartilhada pelo
 | Confirmação individual    | Cada convidado confirma por si; sem quantidade de pessoas nem acompanhantes |
 | Data limite (confirmação) | Sem limite: o formulário fica aberto até o casamento                        |
 | Fotos                     | Pasta no Google Drive compartilhada pelos noivos                            |
-| Data do casamento         | 23/02/2027 (horários e locais a definir)                                    |
+| Data do casamento         | 23/02/2027, cerimônia às 9h30; traje esporte fino (recepção a definir)      |
 | Cronograma                | Início em 18/11/2026; entrega em 02/12/2026                                 |
 | Pagamento com cartão      | Links InfinitePay, um por presente (27/11)                                  |
 | Manual dos convidados     | Seção depois da confirmação; "Em construção" até chegarem os textos (27/11) |
