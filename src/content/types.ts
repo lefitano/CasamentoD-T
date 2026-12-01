@@ -186,13 +186,21 @@ export interface MusicConfig {
 }
 
 /** Uma recomendação do Manual dos convidados */
+/** Ícones disponíveis para as recomendações (desenhados em src/components/ManualIcons) */
+export type GuestTipIcon =
+  'confirm' | 'dress' | 'noBlue' | 'invite' | 'clock' | 'silent' | 'celebrate' | 'farewell'
+
 export interface GuestTip {
+  icon: GuestTipIcon
   title: string
   text: string
 }
 
 export interface GuestManualConfig {
   intro: string
+  /** Texto do botão que abre e fecha as recomendações */
+  openLabel: string
+  closeLabel: string
   /** Recomendações dos noivos. Vazia: a seção mostra o aviso "Em construção" */
   tips: GuestTip[]
   pending: { label: string; message: string }

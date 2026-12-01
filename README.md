@@ -33,17 +33,17 @@ A documentação completa está em [docs/Site de Casamento — Documentação do
 
 O site tem um menu que leva a cada seção. A ordem pode mudar conforme a referência visual da noiva.
 
-| ID   | Seção                 | O que o convidado faz ou vê                                                                                               |
-| ---- | --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| RF01 | Home                  | Nomes dos noivos, data, citação, contagem regressiva e um único convite para percorrer o site ("Entre na nossa história") |
-| RF02 | Nossa história        | Momentos do casal em linha do tempo: data específica, foto e breve descrição                                              |
-| RF03 | ~~Galeria~~           | Unida à Nossa história a pedido da noiva: cada momento tem sua foto                                                       |
-| RF04 | O grande dia          | Data, horários, endereços da cerimônia e da recepção e informações do dia (traje, estacionamento etc.)                    |
-| RF05 | Como chegar           | Mapa e botões "Abrir no Google Maps" e "Abrir no Waze", já com rota                                                       |
-| RF06 | Confirme sua presença | Formulário de confirmação, com data limite visível                                                                        |
-| RF09 | Manual dos convidados | Recomendações dos noivos para o dia, depois da confirmação; "Em construção" até chegarem (`src/content/guestManual.ts`)   |
-| RF07 | Lista de presentes    | Vitrine em 2 colunas (foto, nome, descrição, valor); "Presentear" abre o Pix copia e cola com o valor e a opção de cartão |
-| RF08 | Rodapé                | Mensagem final, monograma e "Falar com os noivos": abre a escolha entre Danilo e Tereza, cada um no seu WhatsApp          |
+| ID   | Seção                 | O que o convidado faz ou vê                                                                                                |
+| ---- | --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| RF01 | Home                  | Nomes dos noivos, data, citação, contagem regressiva e um único convite para percorrer o site ("Entre na nossa história")  |
+| RF02 | Nossa história        | Momentos do casal em linha do tempo: data específica, foto e breve descrição                                               |
+| RF03 | ~~Galeria~~           | Unida à Nossa história a pedido da noiva: cada momento tem sua foto                                                        |
+| RF04 | O grande dia          | Data, horários, endereços da cerimônia e da recepção e informações do dia (traje, estacionamento etc.)                     |
+| RF05 | Como chegar           | Mapa e botões "Abrir no Google Maps" e "Abrir no Waze", já com rota                                                        |
+| RF06 | Confirme sua presença | Formulário de confirmação, com data limite visível                                                                         |
+| RF09 | Manual dos convidados | Recomendações dos noivos, cada uma com um ícone, recolhidas atrás do botão "Abrir o manual" (`src/content/guestManual.ts`) |
+| RF07 | Lista de presentes    | Vitrine em 2 colunas (foto, nome, descrição, valor); "Presentear" abre o Pix copia e cola com o valor e a opção de cartão  |
+| RF08 | Rodapé                | Mensagem final, monograma e "Falar com os noivos": abre a escolha entre Danilo e Tereza, cada um no seu WhatsApp           |
 
 Os links de rota abrem direto no aplicativo quando o convidado está no celular:
 
@@ -260,33 +260,33 @@ Fotos e arquivos visuais chegam por uma pasta no Google Drive compartilhada pelo
 
 ### Decisões tomadas
 
-| Tema                      | Decisão                                                                     |
-| ------------------------- | --------------------------------------------------------------------------- |
-| Confirmação de presença   | Formulário aberto; respostas numa planilha Google, com e-mail aos noivos    |
-| Lista de convidados       | Sem lista pré-cadastrada; acompanhamento manual pelos noivos                |
-| Presentes                 | Cotas em dinheiro, com Pix e cartão de crédito                              |
-| Hospedagem                | Vercel (plano Hobby)                                                        |
-| Front-end                 | React + Vite + TypeScript                                                   |
-| Estilização               | CSS Modules + variáveis CSS                                                 |
-| Fontes                    | Servidas pelo próprio site (Fontsource)                                     |
-| Paleta                    | B · Marinho clássico, tema escuro imersivo                                  |
-| Tipografia                | Playfair Display + Montserrat + Great Vibes                                 |
-| 3D                        | Three.js com React Three Fiber, carregado depois do conteúdo                |
-| Animações e rolagem       | GSAP + Lenis                                                                |
-| Área administrativa       | Planilha Google numa conta do projeto, noivos como editores                 |
-| Home no computador        | Foto vertical em painel lateral à direita; texto à esquerda                 |
-| Tratamento de cor         | Leve, para aproximar as fotos da paleta (saturação 72%, véu azul)           |
-| Nomes na Home             | Danilo & Tereza, em Instrument Serif (no lugar da Perandory)                |
-| Prévia do link            | Cartão com o monograma (Open Graph), 1200×630                               |
-| Confirmação individual    | Cada convidado confirma por si; sem quantidade de pessoas nem acompanhantes |
-| Data limite (confirmação) | Sem limite: o formulário fica aberto até o casamento                        |
-| Fotos                     | Pasta no Google Drive compartilhada pelos noivos                            |
-| Data do casamento         | 23/02/2027, cerimônia às 9h30; traje esporte fino (recepção a definir)      |
-| Cronograma                | Início em 18/11/2026; entrega em 02/12/2026                                 |
-| Pagamento com cartão      | Links InfinitePay, um por presente (27/11)                                  |
-| Manual dos convidados     | Seção depois da confirmação; "Em construção" até chegarem os textos (27/11) |
-| Música                    | Só toca quando o convidado pede: botão no menu, convite na Home             |
-| Prévias para os noivos    | Localhost por Google Meet ou link de prévia do Vercel                       |
+| Tema                      | Decisão                                                                       |
+| ------------------------- | ----------------------------------------------------------------------------- |
+| Confirmação de presença   | Formulário aberto; respostas numa planilha Google, com e-mail aos noivos      |
+| Lista de convidados       | Sem lista pré-cadastrada; acompanhamento manual pelos noivos                  |
+| Presentes                 | Cotas em dinheiro, com Pix e cartão de crédito                                |
+| Hospedagem                | Vercel (plano Hobby)                                                          |
+| Front-end                 | React + Vite + TypeScript                                                     |
+| Estilização               | CSS Modules + variáveis CSS                                                   |
+| Fontes                    | Servidas pelo próprio site (Fontsource)                                       |
+| Paleta                    | B · Marinho clássico, tema escuro imersivo                                    |
+| Tipografia                | Playfair Display + Montserrat + Great Vibes                                   |
+| 3D                        | Three.js com React Three Fiber, carregado depois do conteúdo                  |
+| Animações e rolagem       | GSAP + Lenis                                                                  |
+| Área administrativa       | Planilha Google numa conta do projeto, noivos como editores                   |
+| Home no computador        | Foto vertical em painel lateral à direita; texto à esquerda                   |
+| Tratamento de cor         | Leve, para aproximar as fotos da paleta (saturação 72%, véu azul)             |
+| Nomes na Home             | Danilo & Tereza, em Instrument Serif (no lugar da Perandory)                  |
+| Prévia do link            | Cartão com o monograma (Open Graph), 1200×630                                 |
+| Confirmação individual    | Cada convidado confirma por si; sem quantidade de pessoas nem acompanhantes   |
+| Data limite (confirmação) | Sem limite: o formulário fica aberto até o casamento                          |
+| Fotos                     | Pasta no Google Drive compartilhada pelos noivos                              |
+| Data do casamento         | 23/02/2027, cerimônia às 9h30; traje esporte fino (recepção a definir)        |
+| Cronograma                | Início em 18/11/2026; entrega em 02/12/2026                                   |
+| Pagamento com cartão      | Links InfinitePay, um por presente (27/11)                                    |
+| Manual dos convidados     | Depois da confirmação; abre num botão, com ícones no lugar de números (01/12) |
+| Música                    | Só toca quando o convidado pede: botão no menu, convite na Home               |
+| Prévias para os noivos    | Localhost por Google Meet ou link de prévia do Vercel                         |
 
 ### Pendências
 
