@@ -25,7 +25,7 @@ export const guestManual: GuestManualConfig = {
     {
       icon: 'noBlue',
       title: 'Evite tons de azul',
-      text: 'Pedimos que evitem tons de azul em seus trajes neste dia.',
+      text: 'Pedimos gentilmente que evitem tons de azul em seus trajes neste dia.',
     },
     {
       icon: 'invite',

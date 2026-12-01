@@ -20,6 +20,6 @@ export const event: EventInfo = {
     address: 'Endereço a definir',
   },
   // O título "Traje" já aparece no site: aqui só o tipo
-  dressCode: 'Esporte fino',
+  dressCode: 'Social fino',
   notes: [],
 }
