@@ -4,13 +4,15 @@ import type { GuestManualConfig } from './types'
  * Manual dos convidados: recomendações dos noivos para o grande dia.
  * Recomendações enviadas pelos noivos em 29/11 (títulos deles; textos curtos de apoio).
  * Ícones: confirm, dress, noBlue, invite, clock, silent, celebrate, farewell.
- * As recomendações ficam recolhidas atrás do botão "Abrir o manual".
+ * As recomendações ficam guardadas num envelope: ao tocar, ele abre, o cartão (`letter`)
+ * sobe e a lista aparece.
  * Se `tips` ficar vazia, a seção volta a mostrar o aviso "Em construção".
  */
 export const guestManual: GuestManualConfig = {
   intro: 'Algumas recomendações para aproveitarmos juntos cada momento do nosso dia.',
   openLabel: 'Abrir o manual',
   closeLabel: 'Fechar o manual',
+  letter: 'Manual dos convidados',
   tips: [
     {
       icon: 'confirm',

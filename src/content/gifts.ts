@@ -21,7 +21,7 @@ export const gifts: Gift[] = [
     description:
       'Para os noivos matarem a vontade de comer um Pastel de Belém sem precisar vender a aliança.',
     amount: 50,
-    cardUrl: '', // link InfinitePay de R$ 50
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-WIs1uBB7Qz-50,00', // link InfinitePay de R$ 50
     image: { src: '/images/presentes/pastelbelem.webp', alt: 'Pastel de Belém' },
   },
   {
@@ -29,7 +29,7 @@ export const gifts: Gift[] = [
     name: 'Um irmão para o Sheik',
     description: 'Porque filho único também sente falta de companhia. Ajude a aumentar a família!',
     amount: 250,
-    cardUrl: '', // link InfinitePay de R$ 250
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-KTM1Qfs1dl-250,00', // link InfinitePay de R$ 250
     image: { src: '/images/presentes/yorkshire.webp', alt: 'Um filhote de yorkshire' },
   },
   {
@@ -38,7 +38,7 @@ export const gifts: Gift[] = [
     description:
       'Um fogão para Tereza preparar o feijão do Danilo. Porque amor é lindo, mas homem feliz também precisa comer.',
     amount: 500,
-    cardUrl: '', // link InfinitePay de R$ 500
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-f7GzdocxUO-500,00', // link InfinitePay de R$ 500
     image: { src: '/images/presentes/fogao.webp', alt: 'Um fogão' },
   },
   {
@@ -47,7 +47,7 @@ export const gifts: Gift[] = [
     description:
       'Um terno para Danilo se vestir à altura da mulher que conquistou. Ou pelo menos tentar.',
     amount: 300,
-    cardUrl: '', // link InfinitePay de R$ 300
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-tUDxF5f8fc-300,00', // link InfinitePay de R$ 300
     image: { src: '/images/presentes/terno.webp', alt: 'Um terno para o noivo' },
   },
   {
@@ -56,7 +56,7 @@ export const gifts: Gift[] = [
     description:
       'Uma geladeira para guardar o restante do delivery, porque cozinhar todos os dias é uma promessa que não pretendemos cumprir.',
     amount: 1500,
-    cardUrl: '', // link InfinitePay de R$ 1500
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-qugm8VCd0o-1500,00', // link InfinitePay de R$ 1500
     image: { src: '/images/presentes/geladeira.webp', alt: 'Uma geladeira' },
   },
   {
@@ -65,7 +65,7 @@ export const gifts: Gift[] = [
     description:
       'Um tanque de gasolina para Danilo continuar levando Tereza aos lugares, porque amor não move carro e moto, mas dinheiro move.',
     amount: 100,
-    cardUrl: '', // link InfinitePay de R$ 100
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-cKnDb15RgK-100,00', // link InfinitePay de R$ 100
     image: { src: '/images/presentes/combustivel.webp', alt: 'Um tanque de gasolina' },
   },
   {
@@ -74,7 +74,7 @@ export const gifts: Gift[] = [
     description:
       'Um jantar em Lisboa, com vista para o Tejo, porque boleto a gente paga depois, mas o amor merece uma vista bonita.',
     amount: 650,
-    cardUrl: '', // link InfinitePay de R$ 650
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-tgjYg5NZqF-650,00', // link InfinitePay de R$ 650
     image: {
       src: '/images/presentes/jantar.webp',
       alt: 'Jantar em Lisboa com vista para o Tejo',
@@ -86,7 +86,7 @@ export const gifts: Gift[] = [
     description:
       'Todo mundo sabe que a noiva é fã de carteirinha. Ajude a levar Tereza ao show do Luan Santana. O noivo promete pelo menos segurar a bolsa.',
     amount: 220,
-    cardUrl: '', // link InfinitePay de R$ 220
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-uxb0jjtGAs-220,00', // link InfinitePay de R$ 220
     image: { src: '/images/presentes/luan.webp', alt: 'Show do Luan Santana' },
   },
   {
@@ -95,7 +95,7 @@ export const gifts: Gift[] = [
     description:
       'Uma viagem para a Europa, porque o casal precisa passar frio junto e descobrir que perrengue internacional é muito mais elegante.',
     amount: 3000,
-    cardUrl: '', // link InfinitePay de R$ 3000
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-w1sqh8dqiF-3000,00', // link InfinitePay de R$ 3000
     image: { src: '/images/presentes/viagem.webp', alt: 'Viagem para a Europa' },
   },
   {
@@ -104,7 +104,7 @@ export const gifts: Gift[] = [
     description:
       'Um sofá exclusivo para o Sheik dormir com todo o conforto que merece. Afinal, quem manda na casa é ele.',
     amount: 400,
-    cardUrl: '', // link InfinitePay de R$ 400
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-ecgg96v3LU-400,00', // link InfinitePay de R$ 400
     image: { src: '/images/presentes/sofa.webp', alt: 'Um sofá para o Sheik' },
   },
   {
@@ -113,7 +113,7 @@ export const gifts: Gift[] = [
     description:
       'Uma harmonização facial para Tereza continuar linda até quando estiver cobrando a louça lavada.',
     amount: 150,
-    cardUrl: '', // link InfinitePay de R$ 150
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-yamzOMR8Dp-150,00', // link InfinitePay de R$ 150
     image: { src: '/images/presentes/harmonizacao.webp', alt: 'Harmonização facial' },
   },
   {
@@ -123,7 +123,7 @@ export const gifts: Gift[] = [
     description:
       'Para cobrir os primeiros imprevistos do casamento, como a primeira discussão sobre quem vai lavar a louça.',
     amount: 1000,
-    cardUrl: '', // link InfinitePay de R$ 1000
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-C9lXZiXodH-1000,00', // link InfinitePay de R$ 1000
     image: { src: '/images/presentes/emergencia.webp', alt: 'Fundo de emergência do casal' },
   },
   {
@@ -132,7 +132,7 @@ export const gifts: Gift[] = [
     description:
       'Um cruzeiro para os noivos descobrirem que passar perrengue em alto-mar também pode ser romântico.',
     amount: 800,
-    cardUrl: '', // link InfinitePay de R$ 800
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-ZKTGCeJwTd-800,00', // link InfinitePay de R$ 800
     image: { src: '/images/presentes/cruzeiro.webp', alt: 'Um cruzeiro pela Europa' },
   },
   {
@@ -142,7 +142,7 @@ export const gifts: Gift[] = [
     description:
       'Uma contribuição para os noivos assistirem um jogo do Corinthians, além de reviverem as noites de São Paulo.',
     amount: 2000,
-    cardUrl: '', // link InfinitePay de R$ 2000
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-4V3T8gKREt-2000,00', // link InfinitePay de R$ 2000
     image: { src: '/images/presentes/paulista.webp', alt: 'Lua de mel' },
   },
   {
@@ -152,7 +152,7 @@ export const gifts: Gift[] = [
     description:
       'Porque a vida a dois exige diálogo, paciência e, às vezes, um profissional para decidir quem está certo.',
     amount: 1200,
-    cardUrl: '', // link InfinitePay de R$ 1200
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-2kPFdNJnBr-1200,00', // link InfinitePay de R$ 1200
     image: { src: '/images/presentes/terapia.webp', alt: 'Terapia de casal' },
   },
 
@@ -162,7 +162,7 @@ export const gifts: Gift[] = [
     description:
       'O noivo tem poucos luxos, um deles é poder tomar seu gin nos finais de semana para lembrar o quanto uma ressaca é boa.',
     amount: 420,
-    cardUrl: '', // link InfinitePay de R$ 420
+    cardUrl: 'https://link.infinitepay.io/ana-tereza-l79/VC1D-DqRiAQ8Tx6-420,00', // link InfinitePay de R$ 420
     image: { src: '/images/presentes/gin.webp', alt: 'Gin' },
   },
 ]

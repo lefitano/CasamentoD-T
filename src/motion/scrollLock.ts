@@ -17,3 +17,14 @@ export function unlockScroll() {
   document.documentElement.style.overflow = ''
   activeLenis?.start()
 }
+
+/** Rola a página até o elemento, suave (pelo Lenis, quando ativo). */
+export function scrollToElement(el: HTMLElement, offset = 0) {
+  if (activeLenis) {
+    activeLenis.scrollTo(el, { offset, duration: 0.9 })
+    return
+  }
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const top = el.getBoundingClientRect().top + window.scrollY + offset
+  window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' })
+}

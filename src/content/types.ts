@@ -201,6 +201,8 @@ export interface GuestManualConfig {
   /** Texto do botão que abre e fecha as recomendações */
   openLabel: string
   closeLabel: string
+  /** Texto do cartão que sobe de dentro do envelope ao abrir (em cursiva) */
+  letter: string
   /** Recomendações dos noivos. Vazia: a seção mostra o aviso "Em construção" */
   tips: GuestTip[]
   pending: { label: string; message: string }
