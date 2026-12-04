@@ -12,7 +12,7 @@ export const music: MusicConfig = {
   artist: 'Sleeping At Last',
   volume: 0.6,
   texts: {
-    invite: 'Ouça nossa música',
+    invite: 'Ouça a música',
     play: 'Tocar a música',
     pause: 'Pausar a música',
   },
