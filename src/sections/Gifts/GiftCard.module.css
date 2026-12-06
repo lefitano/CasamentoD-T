@@ -141,6 +141,69 @@
   color: var(--color-text-muted);
 }
 
+/* ---------- Cartão: nome e recado antes do pagamento ---------- */
+.cardForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.input {
+  width: 100%;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem; /* 16px: abaixo disso o iPhone dá zoom ao tocar no campo */
+}
+
+.input:focus,
+.input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--ice-100);
+  box-shadow: 0 1px 0 0 var(--ice-100);
+}
+
+.input[aria-invalid='true'] {
+  border-bottom-color: var(--color-error);
+}
+
+.input[aria-invalid='true'] + .hint {
+  color: var(--color-error);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 3.5rem;
+  line-height: var(--leading-normal);
+}
+
+/* Campo-armadilha fora da tela */
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* Navegadores sem subgrid: card em coluna (a descrição continua inteira) */
 @supports not (grid-template-rows: subgrid) {
   .card {

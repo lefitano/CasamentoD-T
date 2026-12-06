@@ -1,7 +1,8 @@
-import { useId, useMemo, useState } from 'react'
+import { useId, useMemo, useState, type FormEvent } from 'react'
 import { Button } from '@/components/Button/Button'
 import { payment, type Gift } from '@/content'
 import { formatBRL } from '@/lib/currency'
+import { sendForm } from '@/lib/forms'
 import { pixCopyPaste } from '@/lib/pix'
 import { ScrollTrigger } from '@/motion/gsap'
 import styles from './GiftCard.module.css'
@@ -64,7 +65,15 @@ export function GiftCard({ gift, open, onToggle }: GiftCardProps) {
   const [photoFailed, setPhotoFailed] = useState(false)
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const [showCardNote, setShowCardNote] = useState(false)
+  // Cartão: botão → mini formulário (nome e recado) → pagamento aberto
+  const [cardStep, setCardStep] = useState<'button' | 'form' | 'done'>('button')
+  const [buyerName, setBuyerName] = useState('')
+  const [buyerMessage, setBuyerMessage] = useState('')
+  const [trap, setTrap] = useState('')
+  const [nameInvalid, setNameInvalid] = useState(false)
+  const [notify, setNotify] = useState<'sending' | 'ok' | 'failed'>('sending')
   const { texts, pix } = payment
+  const cardForm = texts.cardForm
   // Só aceita link https completo: um link colado pela metade não vira botão quebrado
   const cardUrl = gift.cardUrl?.trim().startsWith('https://') ? gift.cardUrl.trim() : ''
 
@@ -86,6 +95,32 @@ export function GiftCard({ gift, open, onToggle }: GiftCardProps) {
     const ok = await copyText(pixCode)
     setCopyState(ok ? 'copied' : 'failed')
     if (ok) window.setTimeout(() => setCopyState('idle'), 2500)
+  }
+
+  /**
+   * Abre a InfinitePay na hora (o iPhone bloqueia abas abertas depois de uma espera) e,
+   * ao mesmo tempo, registra o presente na planilha, que avisa os noivos por e-mail.
+   */
+  function handleCardSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const name = buyerName.trim()
+    if (name.length < 2) {
+      setNameInvalid(true)
+      return
+    }
+    window.open(cardUrl, '_blank', 'noopener,noreferrer')
+    setCardStep('done')
+    setNotify('sending')
+    sendForm({
+      tipo: 'presente',
+      nome: name,
+      cota: `${gift.name} (cartão)`,
+      valor: gift.amount,
+      recado: buyerMessage.trim(),
+      website: trap,
+    })
+      .then(() => setNotify('ok'))
+      .catch(() => setNotify('failed'))
   }
 
   return (
@@ -151,8 +186,85 @@ export function GiftCard({ gift, open, onToggle }: GiftCardProps) {
             )}
 
             <div className={styles.option}>
-              {cardUrl ? (
+              {cardUrl && cardStep === 'button' && (
                 <>
+                  <Button
+                    variant="secondary"
+                    className={styles.optionButton}
+                    onClick={() => setCardStep('form')}
+                  >
+                    {texts.card}
+                  </Button>
+                  <p className={styles.hint}>{texts.cardHint}</p>
+                </>
+              )}
+
+              {cardUrl && cardStep === 'form' && (
+                <form className={styles.cardForm} onSubmit={handleCardSubmit} noValidate>
+                  <p className={styles.optionTitle}>{texts.card}</p>
+                  <p className={styles.hint}>{cardForm.intro}</p>
+
+                  <label className={styles.field}>
+                    <span className={styles.label}>{cardForm.name}</span>
+                    <input
+                      className={styles.input}
+                      type="text"
+                      name="nome"
+                      autoComplete="name"
+                      maxLength={120}
+                      required
+                      value={buyerName}
+                      aria-invalid={nameInvalid}
+                      aria-describedby={`${panelId}-name-hint`}
+                      onChange={(e) => {
+                        setBuyerName(e.target.value)
+                        setNameInvalid(false)
+                      }}
+                    />
+                    <span id={`${panelId}-name-hint`} className={styles.hint}>
+                      {nameInvalid ? cardForm.nameError : cardForm.nameHint}
+                    </span>
+                  </label>
+
+                  <label className={styles.field}>
+                    <span className={styles.label}>{cardForm.message}</span>
+                    <textarea
+                      className={`${styles.input} ${styles.textarea}`}
+                      name="recado"
+                      rows={2}
+                      maxLength={1000}
+                      value={buyerMessage}
+                      onChange={(e) => setBuyerMessage(e.target.value)}
+                    />
+                  </label>
+
+                  {/* Campo-armadilha: invisível para pessoas; robôs costumam preencher */}
+                  <div className={styles.trap} aria-hidden="true">
+                    <label>
+                      Site
+                      <input
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={trap}
+                        onChange={(e) => setTrap(e.target.value)}
+                      />
+                    </label>
+                  </div>
+
+                  <Button type="submit" variant="primary" className={styles.optionButton}>
+                    {cardForm.continue}
+                  </Button>
+                  <p className={styles.hint}>{texts.cardHint}</p>
+                </form>
+              )}
+
+              {cardUrl && cardStep === 'done' && (
+                <>
+                  <p className={styles.note} role="status">
+                    {notify === 'failed' ? cardForm.notifyFailed : cardForm.thanks}
+                  </p>
                   <Button
                     href={cardUrl}
                     target="_blank"
@@ -160,11 +272,12 @@ export function GiftCard({ gift, open, onToggle }: GiftCardProps) {
                     variant="secondary"
                     className={styles.optionButton}
                   >
-                    {texts.card}
+                    {cardForm.reopen}
                   </Button>
-                  <p className={styles.hint}>{texts.cardHint}</p>
                 </>
-              ) : (
+              )}
+
+              {!cardUrl && (
                 <>
                   <Button
                     variant="secondary"

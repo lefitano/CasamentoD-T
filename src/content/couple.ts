@@ -35,5 +35,5 @@ export const couple: Couple = {
       message: 'Olá, Tereza! Vi o site do casamento e queria falar com você.',
     },
   ],
-  closingMessage: 'Mal podemos esperar para celebrar esse dia com você.',
+  closingMessage: 'Mal podemos esperar para celebrar esse dia com você',
 }

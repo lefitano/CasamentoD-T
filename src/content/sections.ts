@@ -19,5 +19,6 @@ export const sectionTexts = {
   footer: {
     contactCta: 'Falar com os noivos',
     contactHint: 'Com quem você quer falar?',
+    credit: 'Desenvolvido por Leonardo Monteiro',
   },
 } as const

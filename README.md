@@ -79,9 +79,8 @@ Cotas em dinheiro (ex.: "Jantar na lua de mel – R$ 150"), pagas com Pix ou car
 - **Ordem misturada (pedido da noiva):** os valores não seguem ordem crescente; ao incluir um presente, manter a alternância.
 - **"Presentear" se estende** ali mesmo (um presente aberto por vez) com:
   - **Pix copia e cola** com o **valor do presente já preenchido** (BR Code do Banco Central, gerado em `src/lib/pix.ts` a partir da chave dos noivos em `src/content/payment.ts`) e um botão para copiar;
-  - **"Pagar com cartão"**: abre, em outra aba, o link de pagamento **InfinitePay** do presente (`cardUrl` em `src/content/gifts.ts`; cada presente já tem o campo vazio). Só vale link completo começando com `https://`; sem link, avisa que o cartão estará disponível em breve.
+  - **"Pagar com cartão"**: antes, pede o **nome** do convidado (obrigatório) e um recado (opcional); ao tocar em "Ir para o pagamento", abre na hora, em outra aba, o link **InfinitePay** do presente (`cardUrl` em `src/content/gifts.ts`) e registra o presente na planilha (aba Presentes, cota marcada "(cartão)"), com e-mail aos noivos. Assim os noivos sabem quem pagou com cartão, o que o app nem sempre mostra; no Pix, o extrato já traz o nome. É um registro de intenção: os noivos conferem no app da InfinitePay. Só vale link completo começando com `https://`; sem link, avisa que o cartão estará disponível em breve.
 - **Fotos dos presentes:** salve em `fotos-originais/presentes/<id>.jpg` (o `id` do presente) e rode `npm run fotos`; saem em `public/images/presentes/<id>.webp`, recortadas em 4:5. Sem foto, aparece um ícone de presente.
-- O registro de "quem presenteou" na planilha (aba Presentes) já existe no script, mas não está no fluxo atual; pode voltar se os noivos quiserem.
 
 **Solução de pagamento (27/11): links InfinitePay por cota.** Os noivos criam no app um link para cada presente, com o valor da cota, e o Leonardo cola em `cardUrl`. Comparação feita antes da escolha:
 
@@ -117,7 +116,7 @@ Não há painel próprio: a área administrativa é uma **planilha Google** comp
 | Necessidade                | Como fica atendida                                                                      |
 | -------------------------- | --------------------------------------------------------------------------------------- |
 | Ver confirmações e recusas | E-mail a cada resposta e a lista completa na planilha                                   |
-| Ver quem presenteou        | E-mail a cada registro e a aba de presentes, mais a conferência no app de pagamento     |
+| Ver quem presenteou        | Cartão: e-mail e aba Presentes (nome pedido antes do pagamento); Pix: extrato do banco  |
 | Contar quantos vêm         | Aba de resumo ("Vão comparecer"), calculada automaticamente; cada resposta é uma pessoa |
 | Saber quem não respondeu   | Manual, comparando com a lista dos noivos (coluna de anotações)                         |
 
@@ -260,33 +259,34 @@ Fotos e arquivos visuais chegam por uma pasta no Google Drive compartilhada pelo
 
 ### Decisões tomadas
 
-| Tema                      | Decisão                                                                       |
-| ------------------------- | ----------------------------------------------------------------------------- |
-| Confirmação de presença   | Formulário aberto; respostas numa planilha Google, com e-mail aos noivos      |
-| Lista de convidados       | Sem lista pré-cadastrada; acompanhamento manual pelos noivos                  |
-| Presentes                 | Cotas em dinheiro, com Pix e cartão de crédito                                |
-| Hospedagem                | Vercel (plano Hobby)                                                          |
-| Front-end                 | React + Vite + TypeScript                                                     |
-| Estilização               | CSS Modules + variáveis CSS                                                   |
-| Fontes                    | Servidas pelo próprio site (Fontsource)                                       |
-| Paleta                    | B · Marinho clássico, tema escuro imersivo                                    |
-| Tipografia                | Playfair Display + Montserrat + Great Vibes                                   |
-| 3D                        | Three.js com React Three Fiber, carregado depois do conteúdo                  |
-| Animações e rolagem       | GSAP + Lenis                                                                  |
-| Área administrativa       | Planilha Google numa conta do projeto, noivos como editores                   |
-| Home no computador        | Foto vertical em painel lateral à direita; texto à esquerda                   |
-| Tratamento de cor         | Leve, para aproximar as fotos da paleta (saturação 72%, véu azul)             |
-| Nomes na Home             | Danilo & Tereza, em Instrument Serif (no lugar da Perandory)                  |
-| Prévia do link            | Cartão com o monograma (Open Graph), 1200×630                                 |
-| Confirmação individual    | Cada convidado confirma por si; sem quantidade de pessoas nem acompanhantes   |
-| Data limite (confirmação) | Sem limite: o formulário fica aberto até o casamento                          |
-| Fotos                     | Pasta no Google Drive compartilhada pelos noivos                              |
-| Data do casamento         | 23/02/2027, cerimônia às 9h30; traje esporte fino (recepção a definir)        |
-| Cronograma                | Início em 18/11/2026; entrega em 02/12/2026                                   |
-| Pagamento com cartão      | Links InfinitePay, um por presente (27/11)                                    |
-| Manual dos convidados     | Depois da confirmação; envelope animado que abre ao toque, com ícones (01/12) |
-| Música                    | Só toca quando o convidado pede: botão no menu, convite na Home               |
-| Prévias para os noivos    | Localhost por Google Meet ou link de prévia do Vercel                         |
+| Tema                      | Decisão                                                                             |
+| ------------------------- | ----------------------------------------------------------------------------------- |
+| Confirmação de presença   | Formulário aberto; respostas numa planilha Google, com e-mail aos noivos            |
+| Lista de convidados       | Sem lista pré-cadastrada; acompanhamento manual pelos noivos                        |
+| Presentes                 | Cotas em dinheiro, com Pix e cartão de crédito                                      |
+| Hospedagem                | Vercel (plano Hobby)                                                                |
+| Front-end                 | React + Vite + TypeScript                                                           |
+| Estilização               | CSS Modules + variáveis CSS                                                         |
+| Fontes                    | Servidas pelo próprio site (Fontsource)                                             |
+| Paleta                    | B · Marinho clássico, tema escuro imersivo                                          |
+| Tipografia                | Playfair Display + Montserrat + Great Vibes                                         |
+| 3D                        | Three.js com React Three Fiber, carregado depois do conteúdo                        |
+| Animações e rolagem       | GSAP + Lenis                                                                        |
+| Área administrativa       | Planilha Google numa conta do projeto, noivos como editores                         |
+| Home no computador        | Foto vertical em painel lateral à direita; texto à esquerda                         |
+| Tratamento de cor         | Leve, para aproximar as fotos da paleta (saturação 72%, véu azul)                   |
+| Nomes na Home             | Danilo & Tereza, em Instrument Serif (no lugar da Perandory)                        |
+| Prévia do link            | Cartão com o monograma (Open Graph), 1200×630                                       |
+| Confirmação individual    | Cada convidado confirma por si; sem quantidade de pessoas nem acompanhantes         |
+| Data limite (confirmação) | Sem limite: o formulário fica aberto até o casamento                                |
+| Fotos                     | Pasta no Google Drive compartilhada pelos noivos                                    |
+| Data do casamento         | 23/02/2027, cerimônia às 9h30; traje esporte fino (recepção a definir)              |
+| Cronograma                | Início em 18/11/2026; entrega em 02/12/2026                                         |
+| Pagamento com cartão      | Links InfinitePay, um por presente (27/11)                                          |
+| Controle do cartão        | Nome antes de abrir a InfinitePay; registro na planilha e e-mail aos noivos (06/12) |
+| Manual dos convidados     | Depois da confirmação; envelope animado que abre ao toque, com ícones (01/12)       |
+| Música                    | Só toca quando o convidado pede: botão no menu, convite na Home                     |
+| Prévias para os noivos    | Localhost por Google Meet ou link de prévia do Vercel                               |
 
 ### Pendências
 

@@ -31,6 +31,15 @@ img.monogram {
   color: var(--color-text-muted);
 }
 
+/* Crédito do desenvolvedor: discreto, no fim exato do site */
+.credit {
+  margin-top: var(--space-12);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-muted);
+  opacity: 0.55;
+}
+
 /* ---------- Falar com os noivos ---------- */
 .contact {
   display: flex;

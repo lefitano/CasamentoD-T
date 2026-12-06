@@ -158,6 +158,18 @@ export interface PaymentConfig {
     /** Aviso sob o botão do cartão: o pagamento abre no site da InfinitePay */
     cardHint: string
     cardSoon: string
+    /** Mini formulário antes do cartão: os noivos ficam sabendo quem presenteou */
+    cardForm: {
+      intro: string
+      name: string
+      nameHint: string
+      nameError: string
+      message: string
+      continue: string
+      thanks: string
+      notifyFailed: string
+      reopen: string
+    }
   }
 }
 

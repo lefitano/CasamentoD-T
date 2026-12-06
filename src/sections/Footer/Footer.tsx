@@ -74,6 +74,7 @@ export function Footer() {
 
       <Monogram className={styles.monogram} />
       <p className={styles.date}>{formatLongDate(event.date)}</p>
+      <p className={styles.credit}>{sectionTexts.footer.credit}</p>
     </footer>
   )
 }
