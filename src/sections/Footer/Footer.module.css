@@ -34,10 +34,10 @@ img.monogram {
 /* Crédito do desenvolvedor: discreto, no fim exato do site */
 .credit {
   margin-top: var(--space-12);
-  font-size: 0.625rem;
-  letter-spacing: var(--tracking-wide);
+  font-size: 0.5625rem; /* 9px: discreto, ainda legível */
+  letter-spacing: 0.06em;
   color: var(--color-text-muted);
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
 /* ---------- Falar com os noivos ---------- */
