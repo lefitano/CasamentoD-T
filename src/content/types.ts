@@ -58,7 +58,7 @@ export interface Couple {
 export interface Venue {
   name: string
   address: string
-  /** Horário de início; vazio enquanto não estiver definido */
+  /** Horário de início; vazio = o site não mostra horário */
   startsAt?: IsoDateTime
   /** Coordenadas para os botões de rota; vazio enquanto o local não estiver definido */
   coordinates?: Coordinates

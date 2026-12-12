@@ -28,19 +28,17 @@ function Row({
   )
 }
 
-/** "CERIMÔNIA · 16h" ou, sem horário definido, "CERIMÔNIA · horário a definir" */
+/** "CERIMÔNIA · 9h30" ou, sem horário, só "RECEPÇÃO" */
 function TitleWithTime({ label, venue }: { label: string; venue: Venue }) {
   return (
     <>
       {label}
-      <span className={styles.time}>
-        {' · '}
-        {venue.startsAt ? (
+      {venue.startsAt && (
+        <span className={styles.time}>
+          {' · '}
           <time dateTime={venue.startsAt}>{formatTime(venue.startsAt)}</time>
-        ) : (
-          sectionTexts.event.timePending
-        )}
-      </span>
+        </span>
+      )}
     </>
   )
 }

@@ -239,10 +239,10 @@ Fotos e arquivos visuais chegam por uma pasta no Google Drive compartilhada pelo
 - [ ] Momentos da história: data específica, uma foto e uma descrição breve (até ~200 caracteres) de cada um
 - [x] Data do casamento: 23/02/2027
 - [x] Nomes: Danilo & Tereza (23/11)
-- [x] Local da cerimônia: Igreja de São Pedro Apóstolo, com link do Google Maps (23/11). Endereço por escrito a confirmar
+- [x] Local da cerimônia: Igreja de São Pedro Apóstolo, com link do Google Maps (23/11); endereço como no convite físico
 - [x] Horário da cerimônia: 9h30 (29/11)
-- [ ] Horário e local da recepção
-- [x] Traje: esporte fino (29/11)
+- [x] Local da recepção: Vignoli, Rua Silva Jatahy, 529, Meireles (12/12); sem horário no site
+- [x] Traje: social fino
 - [ ] Outras informações do dia (estacionamento, observações)
 - [x] Data limite para confirmação de presença: sem limite (decisão dos noivos, 24/11)
 - [x] E-mail dos avisos: a própria conta Gmail do projeto, entregue aos noivos (24/11)
@@ -280,7 +280,7 @@ Fotos e arquivos visuais chegam por uma pasta no Google Drive compartilhada pelo
 | Confirmação individual    | Cada convidado confirma por si; sem quantidade de pessoas nem acompanhantes         |
 | Data limite (confirmação) | Sem limite: o formulário fica aberto até o casamento                                |
 | Fotos                     | Pasta no Google Drive compartilhada pelos noivos                                    |
-| Data do casamento         | 23/02/2027, cerimônia às 9h30; traje esporte fino (recepção a definir)              |
+| Data do casamento         | 23/02/2027, cerimônia às 9h30; recepção no Vignoli; traje social fino               |
 | Cronograma                | Início em 18/11/2026; entrega em 02/12/2026                                         |
 | Pagamento com cartão      | Links InfinitePay, um por presente (27/11)                                          |
 | Controle do cartão        | Nome antes de abrir a InfinitePay; registro na planilha e e-mail aos noivos (06/12) |
@@ -292,4 +292,4 @@ Fotos e arquivos visuais chegam por uma pasta no Google Drive compartilhada pelo
 
 - [ ] Definir se haverá domínio próprio (ex.: nomedosnoivos.com.br)
 - [ ] Noiva confirmar a fonte dos nomes: Instrument Serif (em uso) ou Noto Serif Display condensada; a Perandory exige comprar a licença
-- [ ] Confirmar com os noivos o endereço por escrito da igreja (hoje: Av. Almirante Barroso, 1091 — Praia de Iracema)
+- [x] Endereço da igreja: Av. Almirante Barroso, 1026 — Praia de Iracema, como no convite físico
